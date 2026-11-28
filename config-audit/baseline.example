@@ -1,0 +1,7 @@
+environment: production
+APP_DEBUG: false
+document_root: public
+writable_paths: storage, bootstrap/cache
+service_identity: www-data (app container)
+database_access: private, reachable only from app on the Compose network
+exposed_services: web on 127.0.0.1:8080 only
