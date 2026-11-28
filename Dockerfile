@@ -1,4 +1,3 @@
-
 FROM php:8.2-fpm
 
 RUN apt-get update && apt-get install -y \
@@ -29,3 +28,6 @@ RUN npm ci && npm run build
 RUN mkdir -p storage/logs bootstrap/cache \
     && chown -R www-data:www-data storage bootstrap/cache \
     && chmod -R u+rwX,g+rwX storage bootstrap/cache
+
+# Run PHP-FPM as the restricted www-data user, not root
+USER www-data
